@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="fr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Preuve P2P</title>
+<style>body{font:18px system-ui;max-width:32rem;margin:2rem auto;padding:0 1rem}button{font:inherit;padding:.5rem 1rem}</style>
+<h1>Compteur partagé en P2P</h1>
+<p>Œuvres restaurées : <output id="total">0</output></p>
+<button id="plus" disabled>Restaurer (+1)</button>
+<section aria-labelledby="tdb">
+<h2 id="tdb">Tableau de bord</h2>
+<p role="status">Seeders en ligne dans cette salle : <strong id="seeders">1</strong> (vous compris)</p>
+<ul id="pairs"></ul>
+</section>
+<p>Pour tester, ouvrez cette adresse (avec le #salle) sur un autre appareil.</p>
+<script type="module">
+import * as Y from 'https://esm.sh/yjs@13.6.33'
+import { joinRoom } from 'https://esm.sh/trystero@0.27.0'
+import { IndexeddbPersistence } from 'https://esm.sh/y-indexeddb@9.0.12?deps=yjs@13.6.33'
+
+const $ = id => document.getElementById(id)
+if (!location.hash) location.hash = crypto.randomUUID()
+const doc = new Y.Doc()
+// Un Array et non un nombre : deux clics simultanés comptent tous les deux.
+const clics = doc.getArray('clics')
+clics.observe(() => { $('total').value = clics.length })
+// Chaque navigateur garde sa copie, une base par salle.
+new IndexeddbPersistence('musee-' + location.hash.slice(1), doc)
+
+const room = joinRoom({ appId: 'musee-ndli-2026' }, location.hash.slice(1))
+const maj = room.makeAction('maj')
+maj.onMessage(octets => Y.applyUpdate(doc, octets, 'pair'))
+doc.on('update', (u, origine) => { if (origine !== 'pair') maj.send(u) })
+
+// shortcut: seeders = pairs de cette salle seulement ; un total tous salons confondus demanderait un salon de présence commun.
+const afficher = () => {
+  const ids = Object.keys(room.getPeers())
+  $('seeders').textContent = ids.length + 1
+  $('pairs').replaceChildren(...ids.map(id => Object.assign(document.createElement('li'), { textContent: 'Pair ' + id.slice(0, 6) })))
+}
+room.onPeerJoin(({ peerId }) => { maj.send(Y.encodeStateAsUpdate(doc), { target: peerId }); afficher() })
+room.onPeerLeave(afficher)
+
+$('plus').onclick = () => clics.push([1])
+$('plus').disabled = false
+</script>
+</html>
