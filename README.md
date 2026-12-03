@@ -9,14 +9,15 @@ Nuit de l'Info 2026. Sujet national : un musée des inventions, découvertes et 
 
 La **preuve technique** fonctionne. Le musée a une première version : 4 salles, 16 fiches (8 réelles, 8 imaginées).
 
-- [x] Compteur partagé en P2P (Yjs sur Trystero)
+- [x] Données partagées en P2P (Yjs sur Trystero)
 - [x] Tableau de bord : nombre de seeders dans la salle
 - [x] Persistance locale (IndexedDB)
 - [x] Mise en ligne sur GitHub Pages
 - [ ] Confirmer la connexion entre deux réseaux différents (Wi-Fi et 4G)
 - [x] Salles et fiches d'œuvres générées depuis `musee.json`
 - [ ] Sources des fiches réelles
-- [ ] Restauration collective des œuvres « qui s'effacent » et livre d'or
+- [x] Restauration collective des œuvres « qui s'effacent » (3 fragments par fiche imaginée)
+- [ ] Livre d'or
 - [ ] Accessibilité (clavier, textes alternatifs, contrastes, animations réduites) et mobile
 - [ ] Réponses au défi : code et temps économisés, coût, pouvoir rendu aux utilisateurs
 
@@ -30,7 +31,7 @@ cd musee-p2p
 python3 -m http.server 8123
 ```
 
-Ouvrir `http://localhost:8123/#ma-salle` dans deux onglets : 2 seeders, et un clic se voit des deux côtés. Hors `localhost`, le HTTPS est obligatoire.
+Ouvrir `http://localhost:8123/#ma-salle` dans deux onglets : 2 seeders, et une restauration se voit des deux côtés. Hors `localhost`, le HTTPS est obligatoire.
 
 Un push sur `main` met le site à jour (GitHub Pages).
 
@@ -50,7 +51,7 @@ flowchart LR
 Le code est dans `index.html`, le contenu dans `musee.json` (`annee`, `titre`, `texte`, `imagine`) :
 
 - Le `#…` de l'adresse désigne la **salle**. Sans lui, une salle aléatoire est créée.
-- Les données vivent dans un document **Yjs** (`clics`, un tableau : deux clics simultanés comptent tous les deux).
+- Les données vivent dans un document **Yjs** (`fragments`, un tableau de titres : deux restaurations simultanées comptent toutes les deux).
 - À l'arrivée d'un pair, on lui envoie l'état complet, puis chaque modification.
 - **y-indexeddb** garde une copie par salle dans le navigateur (base intégrée, rien à installer).
 - Les seeders sont les pairs connectés à la salle, vous compris (pas un total toutes salles).

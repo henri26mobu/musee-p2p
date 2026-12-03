@@ -8,9 +8,7 @@
 <p>2006 – 2046, vu depuis le futur. Les fiches marquées « imaginé » (bord en pointillés) sont de la fiction.</p>
 <nav id="menu" aria-label="Salles"></nav>
 <main id="salles"><p role="status">Ouverture des salles…</p></main>
-<h2>Restauration collective</h2>
-<p>Œuvres restaurées : <output id="total">0</output></p>
-<button id="plus" disabled>Restaurer (+1)</button>
+<p role="status">Souvenirs du futur retrouvés : <strong id="total">0</strong></p>
 <section aria-labelledby="tdb">
 <h2 id="tdb">Tableau de bord</h2>
 <p role="status">Seeders en ligne dans cette salle : <strong id="seeders">1</strong> (vous compris)</p>
@@ -25,9 +23,15 @@ import { IndexeddbPersistence } from 'https://esm.sh/y-indexeddb@9.0.12?deps=yjs
 const $ = id => document.getElementById(id)
 if (!location.hash) location.hash = crypto.randomUUID()
 const doc = new Y.Doc()
-// Un Array et non un nombre : deux clics simultanés comptent tous les deux.
-const clics = doc.getArray('clics')
-clics.observe(() => { $('total').value = clics.length })
+// Un Array (un titre par fragment) : deux restaurations simultanées comptent toutes les deux.
+const fragments = doc.getArray('fragments')
+const dessins = []
+const dessiner = () => {
+  const nb = {}
+  for (const titre of fragments) nb[titre] = (nb[titre] || 0) + 1
+  $('total').textContent = dessins.map(d => d(nb)).filter(Boolean).length
+}
+fragments.observe(dessiner)
 // Chaque navigateur garde sa copie, une base par salle.
 new IndexeddbPersistence('musee-' + location.hash.slice(1), doc)
 
@@ -45,9 +49,6 @@ const afficher = () => {
 room.onPeerJoin(({ peerId }) => { maj.send(Y.encodeStateAsUpdate(doc), { target: peerId }); afficher() })
 room.onPeerLeave(afficher)
 
-$('plus').onclick = () => clics.push([1])
-$('plus').disabled = false
-
 // Des boutons et non des liens #ancre : le hash désigne déjà la salle P2P.
 const el = (nom, texte, props) => Object.assign(document.createElement(nom), { textContent: texte, ...props })
 try {
@@ -58,13 +59,30 @@ try {
     const section = el('section', '')
     section.append(titre, ...oeuvres.map(o => {
       const fiche = el('article', '', { className: o.imagine ? 'imagine' : '' })
-      fiche.append(el('h3', o.titre), el('p', `${o.annee} · ${o.imagine ? 'imaginé' : 'réel'}`), el('p', o.texte))
+      const texte = el('p', o.texte)
+      fiche.append(el('h3', o.titre), el('p', `${o.annee} · ${o.imagine ? 'imaginé' : 'réel'}`), texte)
+      if (o.imagine) {
+        const etat = el('p', '')
+        // aria-disabled plutôt que disabled : le bouton garde le focus clavier une fois la fiche complète.
+        const bouton = el('button', '', { onclick: () => { if (!bouton.ariaDisabled) fragments.push([o.titre]) } })
+        fiche.append(etat, bouton, el('p', ''))
+        dessins.push(nb => {
+          const n = Math.min(nb[o.titre] || 0, 3)
+          // Un mot sur trois revient à chaque fragment ; le masquage vaut aussi pour les lecteurs d'écran.
+          texte.textContent = o.texte.split(' ').map((mot, i) => i % 3 < n ? mot : '…').join(' ')
+          etat.textContent = `Souvenir restauré à ${n} / 3`
+          bouton.textContent = n < 3 ? `Restaurer un fragment : ${o.titre}` : 'Souvenir retrouvé'
+          bouton.ariaDisabled = n < 3 ? null : 'true'
+          return n === 3
+        })
+      }
       return fiche
     }))
     $('menu').append(el('button', salle, { onclick: () => titre.focus() }))
     return section
   })
   $('salles').replaceChildren(...sections)
+  dessiner()
 } catch (e) {
   $('salles').textContent = 'Impossible de charger les salles. Rechargez la page.'
   console.error(e)
