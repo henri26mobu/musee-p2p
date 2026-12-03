@@ -19,7 +19,37 @@ La **preuve technique** fonctionne. Le musée a une première version : 4 salles
 - [x] Restauration collective des œuvres « qui s'effacent » (3 fragments par fiche imaginée)
 - [ ] Livre d'or
 - [ ] Accessibilité (clavier, textes alternatifs, contrastes, animations réduites) et mobile
-- [ ] Réponses au défi : code et temps économisés, coût, pouvoir rendu aux utilisateurs
+- [x] Réponses au défi (ci-dessous)
+
+## Réponses au défi « Débranchez le serveur ! »
+
+### Temps et code économisés
+Toute l'application tient dans `index.html` (91 lignes) et un fichier de contenu. Comparaison avec une architecture classique (estimation qualitative, non chronométrée) :
+
+| À écrire avec un serveur | Ici |
+|---|---|
+| API REST pour lire et écrire les restaurations | un tableau Yjs partagé |
+| WebSocket pour le temps réel et la présence | Trystero |
+| Base de données et migrations | IndexedDB via y-indexeddb |
+| Gestion des écritures simultanées | fusion automatique de Yjs |
+| Déploiement et supervision d'un serveur | un push sur `main` |
+
+### Facture d'infrastructure
+**0 €** pour ce prototype : GitHub Pages, esm.sh et relais Nostr publics, tous gratuits. Les données entre visiteurs passent en direct : aucun serveur applicatif ni base à payer. En contrepartie, nous dépendons de services tiers sans garantie de disponibilité.
+
+### Pouvoir rendu aux utilisateurs
+- Pas de compte, pas d'e-mail demandé, aucune base centrale.
+- Chaque visiteur garde sa copie des restaurations sur son appareil.
+- La mémoire du musée est reconstruite collectivement, par ceux qui le visitent.
+- Chacun peut copier le dépôt et héberger son propre musée.
+
+Ce n'est pas totalement décentralisé : la page vient de GitHub, les bibliothèques d'esm.sh et la mise en relation de relais publics.
+
+### Limites du P2P
+- **Modération :** personne ne peut retirer une contribution ni exclure un pair.
+- **Confiance :** tout pair de la salle peut écrire de fausses restaurations avec les outils de développement.
+- **Persistance :** si aucun pair possédant les données n'est connecté, un nouveau visiteur part de zéro.
+- **Réseau et vie privée :** pas de relais TURN ; les pairs voient les adresses IP des autres.
 
 ## Lancer le projet
 
