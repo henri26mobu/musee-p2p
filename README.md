@@ -15,10 +15,11 @@ La **preuve technique** fonctionne. Le musée a une première version : 4 salles
 - [x] Mise en ligne sur GitHub Pages
 - [ ] Confirmer la connexion entre deux réseaux différents (Wi-Fi et 4G)
 - [x] Salles et fiches d'œuvres générées depuis `musee.json`
-- [ ] Sources des fiches réelles
+- [x] Sources des fiches réelles (champ `source`)
 - [x] Restauration collective des œuvres « qui s'effacent » (3 fragments par fiche imaginée)
-- [ ] Livre d'or
-- [ ] Accessibilité (clavier, textes alternatifs, contrastes, animations réduites) et mobile
+- [x] Livre d'or partagé (pseudo 30 caractères, message 200)
+- [x] Bases d'accessibilité et mobile (375 px, thème sombre, aucune animation)
+- [ ] Test au clavier et avec un lecteur d'écran sur de vrais appareils
 - [x] Réponses au défi (ci-dessous)
 
 ## Réponses au défi « Débranchez le serveur ! »
@@ -78,7 +79,7 @@ flowchart LR
   B --- IB[(IndexedDB)]
 ```
 
-Le code est dans `index.html`, le contenu dans `musee.json` (`annee`, `titre`, `texte`, `imagine`) :
+Le code est dans `index.html`, le contenu dans `musee.json` (`annee`, `titre`, `texte`, `imagine`, `source`) :
 
 - Le `#…` de l'adresse désigne la **salle**. Sans lui, une salle aléatoire est créée.
 - Les données vivent dans un document **Yjs** (`fragments`, un tableau de titres : deux restaurations simultanées comptent toutes les deux).

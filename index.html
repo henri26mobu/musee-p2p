@@ -3,11 +3,24 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Musée des réussites de l'Humanité</title>
-<style>body{font:18px system-ui;max-width:40rem;margin:2rem auto;padding:0 1rem}button{font:inherit;padding:.5rem 1rem}article{border:1px solid;border-radius:8px;padding:0 1rem;margin:1rem 0}.imagine{border-style:dashed}nav button{margin:0 .25rem .5rem 0}</style>
-<h1>Musée des réussites de l'Humanité</h1>
+<style>:root{color-scheme:light dark}body{overflow-wrap:anywhere;font:18px system-ui;max-width:40rem;margin:2rem auto;padding:0 1rem}button{font:inherit;padding:.5rem 1rem}article{border:1px solid;border-radius:8px;padding:0 1rem;margin:1rem 0}.imagine{border-style:dashed}nav button{margin:0 .25rem .5rem 0}label{display:block;margin:.5rem 0}input,textarea{font:inherit;display:block;box-sizing:border-box;width:100%}article button{max-width:100%;margin-bottom:1rem}</style>
+<header>
+<h1 id="haut" tabindex="-1">Musée des réussites de l'Humanité</h1>
 <p>2006 – 2046, vu depuis le futur. Les fiches marquées « imaginé » (bord en pointillés) sont de la fiction.</p>
 <nav id="menu" aria-label="Salles"></nav>
-<main id="salles"><p role="status">Ouverture des salles…</p></main>
+</header>
+<main>
+<div id="salles"><p role="status">Ouverture des salles…</p></div>
+<section aria-labelledby="titre-livre">
+<h2 id="titre-livre">Livre d'or</h2>
+<form id="livre">
+<label>Pseudo <input name="pseudo" required maxlength="30" autocomplete="nickname"></label>
+<label>Message <textarea name="message" required maxlength="200" rows="3"></textarea></label>
+<button id="signer" disabled>Signer</button>
+</form>
+<p id="nb-messages" role="status">Aucun message pour l'instant.</p>
+<ul id="messages"></ul>
+</section>
 <p role="status">Souvenirs du futur retrouvés : <strong id="total">0</strong></p>
 <section aria-labelledby="tdb">
 <h2 id="tdb">Tableau de bord</h2>
@@ -15,6 +28,7 @@
 <ul id="pairs"></ul>
 </section>
 <p>Pour tester, ouvrez cette adresse (avec le #salle) sur un autre appareil.</p>
+</main>
 <script type="module">
 import * as Y from 'https://esm.sh/yjs@13.6.33'
 import { joinRoom } from 'https://esm.sh/trystero@0.27.0'
@@ -32,6 +46,25 @@ const dessiner = () => {
   $('total').textContent = dessins.map(d => d(nb)).filter(Boolean).length
 }
 fragments.observe(dessiner)
+const livre = doc.getArray('livre')
+// Tout pair peut écrire dans le tableau sans passer par le formulaire : on revérifie à l'affichage.
+const dessinerLivre = () => {
+  const valides = livre.toArray().filter(m => typeof m?.pseudo === 'string' && typeof m?.message === 'string')
+  // shortcut: les 100 derniers seulement ; paginer si le livre grossit.
+  $('messages').replaceChildren(...valides.slice(-100).reverse().map(m =>
+    Object.assign(document.createElement('li'), { textContent: `${m.pseudo.slice(0, 30)} : ${m.message.slice(0, 200)}` })))
+  $('nb-messages').textContent = valides.length ? `Messages : ${valides.length}` : "Aucun message pour l'instant."
+}
+livre.observe(dessinerLivre)
+$('livre').onsubmit = e => {
+  e.preventDefault()
+  const { pseudo, message } = e.target.elements
+  if (pseudo.value.trim() && message.value.trim()) {
+    livre.push([{ pseudo: pseudo.value.trim(), message: message.value.trim() }])
+    message.value = ''
+  }
+}
+$('signer').disabled = false
 // Chaque navigateur garde sa copie, une base par salle.
 new IndexeddbPersistence('musee-' + location.hash.slice(1), doc)
 
@@ -65,19 +98,24 @@ try {
         const etat = el('p', '')
         // aria-disabled plutôt que disabled : le bouton garde le focus clavier une fois la fiche complète.
         const bouton = el('button', '', { onclick: () => { if (!bouton.ariaDisabled) fragments.push([o.titre]) } })
-        fiche.append(etat, bouton, el('p', ''))
+        fiche.append(etat, bouton)
         dessins.push(nb => {
           const n = Math.min(nb[o.titre] || 0, 3)
-          // Un mot sur trois revient à chaque fragment ; le masquage vaut aussi pour les lecteurs d'écran.
-          texte.textContent = o.texte.split(' ').map((mot, i) => i % 3 < n ? mot : '…').join(' ')
+          // Un mot sur trois revient à chaque fragment ; les trous voisins sont fusionnés pour les lecteurs d'écran.
+          texte.textContent = n === 0 ? 'Souvenir effacé.' : o.texte.split(' ').map((mot, i) => i % 3 < n ? mot : '…').join(' ').replace(/…( …)+/g, '…')
           etat.textContent = `Souvenir restauré à ${n} / 3`
           bouton.textContent = n < 3 ? `Restaurer un fragment : ${o.titre}` : 'Souvenir retrouvé'
           bouton.ariaDisabled = n < 3 ? null : 'true'
           return n === 3
         })
       }
+      if (o.source) {
+        const p = el('p', '')
+        p.append(el('a', `Source : ${o.titre}`, { href: o.source }))
+        fiche.append(p)
+      }
       return fiche
-    }))
+    }), el('button', 'Retour en haut', { onclick: () => $('haut').focus() }))
     $('menu').append(el('button', salle, { onclick: () => titre.focus() }))
     return section
   })

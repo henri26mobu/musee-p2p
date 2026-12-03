@@ -6,13 +6,15 @@
     "annee": 2012,
     "titre": "Les ciseaux génétiques CRISPR-Cas9",
     "texte": "Emmanuelle Charpentier et Jennifer Doudna montrent comment couper l'ADN à un endroit choisi. Prix Nobel de chimie en 2020.",
-    "imagine": false
+    "imagine": false,
+    "source": "https://www.nobelprize.org/prizes/chemistry/2020/summary/"
    },
    {
     "annee": 2020,
     "titre": "Les vaccins à ARN messager",
     "texte": "Premiers vaccins à ARNm autorisés, contre la Covid-19. Katalin Karikó et Drew Weissman reçoivent le Nobel en 2023.",
-    "imagine": false
+    "imagine": false,
+    "source": "https://fr.wikipedia.org/wiki/Vaccin_%C3%A0_ARN"
    },
    {
     "annee": 2034,
@@ -35,13 +37,15 @@
     "annee": 2015,
     "titre": "L'Accord de Paris",
     "texte": "Les États s'engagent à contenir le réchauffement bien en dessous de 2 °C.",
-    "imagine": false
+    "imagine": false,
+    "source": "https://fr.wikipedia.org/wiki/Accord_de_Paris_sur_le_climat"
    },
    {
     "annee": 2016,
     "titre": "Le tour du monde de Solar Impulse 2",
     "texte": "Un avion solaire boucle un tour du monde par étapes, sans carburant.",
-    "imagine": false
+    "imagine": false,
+    "source": "https://fr.wikipedia.org/wiki/Solar_Impulse"
    },
    {
     "annee": 2031,
@@ -64,13 +68,15 @@
     "annee": 2014,
     "titre": "Philae se pose sur une comète",
     "texte": "Un robot européen atterrit pour la première fois sur un noyau de comète, 67P.",
-    "imagine": false
+    "imagine": false,
+    "source": "https://fr.wikipedia.org/wiki/Philae_(atterrisseur)"
    },
    {
     "annee": 2021,
     "titre": "Le télescope James Webb",
     "texte": "Lancé le 25 décembre, il observe dans l'infrarouge des galaxies très anciennes.",
-    "imagine": false
+    "imagine": false,
+    "source": "https://fr.wikipedia.org/wiki/James-Webb_(t%C3%A9lescope_spatial)"
    },
    {
     "annee": 2033,
@@ -93,13 +99,15 @@
     "annee": 2012,
     "titre": "La découverte du boson de Higgs",
     "texte": "Au CERN, des milliers de personnes confirment une particule prédite près de cinquante ans plus tôt.",
-    "imagine": false
+    "imagine": false,
+    "source": "https://fr.wikipedia.org/wiki/Boson_de_Higgs"
    },
    {
     "annee": 2018,
     "titre": "Le sauvetage de la grotte de Tham Luang",
     "texte": "En Thaïlande, des plongeurs de plusieurs pays sauvent douze enfants et leur entraîneur.",
-    "imagine": false
+    "imagine": false,
+    "source": "https://www.pbs.org/newshour/world/entire-thai-soccer-team-now-rescued-from-cave"
    },
    {
     "annee": 2029,
