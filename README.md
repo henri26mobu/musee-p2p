@@ -7,14 +7,15 @@ Nuit de l'Info 2026. Sujet national : un musée des inventions, découvertes et 
 
 ## Où on en est
 
-La **preuve technique** fonctionne. Le **musée lui-même n'est pas commencé**.
+La **preuve technique** fonctionne. Le musée a une première version : 4 salles, 16 fiches (8 réelles, 8 imaginées).
 
 - [x] Compteur partagé en P2P (Yjs sur Trystero)
 - [x] Tableau de bord : nombre de seeders dans la salle
 - [x] Persistance locale (IndexedDB)
 - [x] Mise en ligne sur GitHub Pages
 - [ ] Confirmer la connexion entre deux réseaux différents (Wi-Fi et 4G)
-- [ ] Salles et fiches d'œuvres générées depuis `musee.json`
+- [x] Salles et fiches d'œuvres générées depuis `musee.json`
+- [ ] Sources des fiches réelles
 - [ ] Restauration collective des œuvres « qui s'effacent » et livre d'or
 - [ ] Accessibilité (clavier, textes alternatifs, contrastes, animations réduites) et mobile
 - [ ] Réponses au défi : code et temps économisés, coût, pouvoir rendu aux utilisateurs
@@ -46,7 +47,7 @@ flowchart LR
   B --- IB[(IndexedDB)]
 ```
 
-Tout est dans `index.html` :
+Le code est dans `index.html`, le contenu dans `musee.json` (`annee`, `titre`, `texte`, `imagine`) :
 
 - Le `#…` de l'adresse désigne la **salle**. Sans lui, une salle aléatoire est créée.
 - Les données vivent dans un document **Yjs** (`clics`, un tableau : deux clics simultanés comptent tous les deux).

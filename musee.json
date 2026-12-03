@@ -1,0 +1,118 @@
+[
+ {
+  "salle": "Santé",
+  "oeuvres": [
+   {
+    "annee": 2012,
+    "titre": "Les ciseaux génétiques CRISPR-Cas9",
+    "texte": "Emmanuelle Charpentier et Jennifer Doudna montrent comment couper l'ADN à un endroit choisi. Prix Nobel de chimie en 2020.",
+    "imagine": false
+   },
+   {
+    "annee": 2020,
+    "titre": "Les vaccins à ARN messager",
+    "texte": "Premiers vaccins à ARNm autorisés, contre la Covid-19. Katalin Karikó et Drew Weissman reçoivent le Nobel en 2023.",
+    "imagine": false
+   },
+   {
+    "annee": 2034,
+    "titre": "Le pansement qui diagnostique",
+    "texte": "Un tissu change de couleur dès les premiers signes d'une infection, sans pile ni écran.",
+    "imagine": true
+   },
+   {
+    "annee": 2043,
+    "titre": "La fin du paludisme",
+    "texte": "Une alliance de chercheurs et de villages déclare le dernier foyer éteint.",
+    "imagine": true
+   }
+  ]
+ },
+ {
+  "salle": "Planète",
+  "oeuvres": [
+   {
+    "annee": 2015,
+    "titre": "L'Accord de Paris",
+    "texte": "Les États s'engagent à contenir le réchauffement bien en dessous de 2 °C.",
+    "imagine": false
+   },
+   {
+    "annee": 2016,
+    "titre": "Le tour du monde de Solar Impulse 2",
+    "texte": "Un avion solaire boucle un tour du monde par étapes, sans carburant.",
+    "imagine": false
+   },
+   {
+    "annee": 2031,
+    "titre": "Les villes-éponges",
+    "texte": "Des quartiers entiers stockent l'eau des orages pour traverser les étés secs.",
+    "imagine": true
+   },
+   {
+    "annee": 2040,
+    "titre": "Le grand retour des récifs",
+    "texte": "Des coraux plus résistants, replantés par des clubs de plongée, recolonisent les côtes.",
+    "imagine": true
+   }
+  ]
+ },
+ {
+  "salle": "Espace",
+  "oeuvres": [
+   {
+    "annee": 2014,
+    "titre": "Philae se pose sur une comète",
+    "texte": "Un robot européen atterrit pour la première fois sur un noyau de comète, 67P.",
+    "imagine": false
+   },
+   {
+    "annee": 2021,
+    "titre": "Le télescope James Webb",
+    "texte": "Lancé le 25 décembre, il observe dans l'infrarouge des galaxies très anciennes.",
+    "imagine": false
+   },
+   {
+    "annee": 2033,
+    "titre": "La bibliothèque lunaire",
+    "texte": "Une copie des savoirs et des langues menacées est déposée près du pôle Sud de la Lune.",
+    "imagine": true
+   },
+   {
+    "annee": 2045,
+    "titre": "Le premier jardin martien",
+    "texte": "Une salade pousse dans un sol martien traité. Elle est partagée en six.",
+    "imagine": true
+   }
+  ]
+ },
+ {
+  "salle": "Aventures humaines",
+  "oeuvres": [
+   {
+    "annee": 2012,
+    "titre": "La découverte du boson de Higgs",
+    "texte": "Au CERN, des milliers de personnes confirment une particule prédite près de cinquante ans plus tôt.",
+    "imagine": false
+   },
+   {
+    "annee": 2018,
+    "titre": "Le sauvetage de la grotte de Tham Luang",
+    "texte": "En Thaïlande, des plongeurs de plusieurs pays sauvent douze enfants et leur entraîneur.",
+    "imagine": false
+   },
+   {
+    "annee": 2029,
+    "titre": "Le réseau des voisins",
+    "texte": "Des quartiers échangent énergie, outils et coups de main sans plateforme centrale.",
+    "imagine": true
+   },
+   {
+    "annee": 2046,
+    "titre": "La 40e Nuit de l'Info",
+    "texte": "Des Nuitudiants du monde entier construisent ensemble, de navigateur à navigateur.",
+    "imagine": true
+   }
+  ]
+ }
+]

@@ -2,9 +2,13 @@
 <html lang="fr">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Preuve P2P</title>
-<style>body{font:18px system-ui;max-width:32rem;margin:2rem auto;padding:0 1rem}button{font:inherit;padding:.5rem 1rem}</style>
-<h1>Compteur partagé en P2P</h1>
+<title>Musée des réussites de l'Humanité</title>
+<style>body{font:18px system-ui;max-width:40rem;margin:2rem auto;padding:0 1rem}button{font:inherit;padding:.5rem 1rem}article{border:1px solid;border-radius:8px;padding:0 1rem;margin:1rem 0}.imagine{border-style:dashed}nav button{margin:0 .25rem .5rem 0}</style>
+<h1>Musée des réussites de l'Humanité</h1>
+<p>2006 – 2046, vu depuis le futur. Les fiches marquées « imaginé » (bord en pointillés) sont de la fiction.</p>
+<nav id="menu" aria-label="Salles"></nav>
+<main id="salles"><p role="status">Ouverture des salles…</p></main>
+<h2>Restauration collective</h2>
 <p>Œuvres restaurées : <output id="total">0</output></p>
 <button id="plus" disabled>Restaurer (+1)</button>
 <section aria-labelledby="tdb">
@@ -43,5 +47,27 @@ room.onPeerLeave(afficher)
 
 $('plus').onclick = () => clics.push([1])
 $('plus').disabled = false
+
+// Des boutons et non des liens #ancre : le hash désigne déjà la salle P2P.
+const el = (nom, texte, props) => Object.assign(document.createElement(nom), { textContent: texte, ...props })
+try {
+  const reponse = await fetch('musee.json')
+  if (!reponse.ok) throw new Error(reponse.status)
+  const sections = (await reponse.json()).map(({ salle, oeuvres }) => {
+    const titre = el('h2', salle, { tabIndex: -1 })
+    const section = el('section', '')
+    section.append(titre, ...oeuvres.map(o => {
+      const fiche = el('article', '', { className: o.imagine ? 'imagine' : '' })
+      fiche.append(el('h3', o.titre), el('p', `${o.annee} · ${o.imagine ? 'imaginé' : 'réel'}`), el('p', o.texte))
+      return fiche
+    }))
+    $('menu').append(el('button', salle, { onclick: () => titre.focus() }))
+    return section
+  })
+  $('salles').replaceChildren(...sections)
+} catch (e) {
+  $('salles').textContent = 'Impossible de charger les salles. Rechargez la page.'
+  console.error(e)
+}
 </script>
 </html>
