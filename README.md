@@ -13,7 +13,7 @@ La **preuve technique** fonctionne. Le musée a une première version : 4 salles
 - [x] Tableau de bord : nombre de seeders dans la salle
 - [x] Persistance locale (IndexedDB)
 - [x] Mise en ligne sur GitHub Pages
-- [ ] Confirmer la connexion entre deux réseaux différents (Wi-Fi et 4G)
+- [x] Connexion confirmée entre deux réseaux différents (Wi-Fi et 4G)
 - [x] Salles et fiches d'œuvres générées depuis `musee.json`
 - [x] Sources des fiches réelles (champ `source`)
 - [x] Restauration collective des œuvres « qui s'effacent » (3 fragments par fiche imaginée)
